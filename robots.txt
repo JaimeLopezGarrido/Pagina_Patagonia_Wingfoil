@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Las fotos de producto de las tablas, wings y foils no deben usarse
+# como imagen de la página en los resultados de búsqueda.
+User-agent: Googlebot-Image
+Disallow: /img/equipos/
+
+Sitemap: https://patagoniawingfoil.com/sitemap.xml
