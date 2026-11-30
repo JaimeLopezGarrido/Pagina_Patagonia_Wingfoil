@@ -1,30 +1,39 @@
-# Patagonia Wingfoil 
+# Patagonia Wingfoil
 
-Landing page oficial desarrollada para **Patagonia Wingfoil**, la escuela de wingfoil de un amigo en la Patagonia Argentina (Lago Meliquina y San Carlos de Bariloche). 
+Landing page oficial de **Patagonia Wingfoil**, la escuela de wingfoil de Gerónimo Rendón en el Complejo Petunia (Av. Ezequiel Bustillo 13500, San Carlos de Bariloche).
 
-Este proyecto es una web estática (*Single Page*) diseñada para ser rápida, visualmente inmersiva y orientada a la conversión directa. 
-Permite a los usuarios conocer las tarifas de clases, consultar el alquiler de equipos de primera línea (KT Surfing), conocer al fundador y contactarse fácilmente para reservar.
+Web estática de una sola página, pensada para ser rápida, visual y orientada a la reserva directa por WhatsApp. Muestra las clases embarcadas y sus tarifas, el alquiler de equipos, la ubicación, los equipos KT Surfing, quién es el fundador y el Instagram de la escuela.
 
-## Características Principales
+Publicada en [patagoniawingfoil.com](https://patagoniawingfoil.com) con GitHub Pages.
 
-* **Diseño 100% Responsive:** Adaptable a todos los dispositivos (Mobile, Tablet, Desktop) mediante Flexbox, CSS Grid y Media Queries.
-* **UI/UX Inmersiva:** Implementación de un tema oscuro (Dark Theme) con una paleta de colores personalizada (Negro, Gris oscuro y un "Azul Patagonia" de acento).
-* **Efectos Parallax:** Animaciones suaves en el scroll interactuando con las imágenes de fondo y el logo principal mediante CSS (`background-attachment: fixed`) y Vanilla JavaScript.
-* **Integración de Contacto Rápido:** Botón flotante y *Call to Actions* (CTAs) vinculados directamente a la API de WhatsApp para facilitar reservas.
-* **SEO & Social Sharing:** Etiquetas *Meta* y *Open Graph* configuradas para una correcta previsualización al compartir el enlace en redes sociales o WhatsApp.
+## Características principales
 
-## Tecnologías Utilizadas
+* **Identidad de marca:** paleta petróleo (`#004454`) y crema (`#F5ECDC`) del logo, con lima de acento; títulos en `Saira` itálica y texto en `Inter`.
+* **Diseño responsive:** versión de celular propia (portada con el logo debajo de la foto, tarjetas de clases y equipos de a dos).
+* **Movimiento:** zoom lento y parallax en la portada, cinta animada, aparición de elementos al hacer scroll, separadores con parallax y galerías que se deslizan. Respeta `prefers-reduced-motion`.
+* **Reserva rápida:** cada pack abre WhatsApp con un mensaje ya escrito; botón flotante de WhatsApp.
+* **Ubicación:** mapa de Google embebido que abre Google Maps con el Complejo Petunia.
+* **SEO y redes:** meta description, Open Graph con imagen propia (`img/og.jpg`) y datos estructurados `schema.org`.
 
-* **HTML5:** Estructura semántica del contenido.
-* **CSS3:** Estilos personalizados usando variables `:root`, Grillas y Flexbox. No se utilizaron frameworks externos para mantener la máxima velocidad de carga.
-* **JavaScript (Vanilla):** Lógica simple para el efecto parallax del logo principal durante el scroll.
-* **Tipografías:** Integración de Google Fonts (`Exo 2` para títulos y `Inter` para cuerpos de texto).
-* **Iconografía:** FontAwesome 6.0 para iconos de la interfaz (WhatsApp).
+## Estructura
 
-## Instalación y Uso Local
+```
+index.html      página completa (HTML + CSS + JS, sin frameworks)
+img/            fotos optimizadas en WebP, logos, favicon e imagen para compartir
+img/equipos/    fotos de producto KT por modelo
+CNAME           dominio patagoniawingfoil.com
+```
 
-Al ser un proyecto estático sin dependencias de backend, correrlo localmente es muy sencillo:
+## Uso local
 
-1. Cloná este repositorio en tu máquina local:
+1. Cloná el repositorio:
    ```bash
-   git clone [https://github.com/tu-usuario/patagonia-wingfoil.git](https://github.com/tu-usuario/patagonia-wingfoil.git)
+   git clone https://github.com/JaimeLopezGarrido/Pagina_Patagonia_Wingfoil.git
+   cd Pagina_Patagonia_Wingfoil
+   ```
+2. Levantá un servidor local y abrí `http://localhost:8731`:
+   ```bash
+   python3 -m http.server 8731
+   ```
+
+Fotos de acción: [@leocasanovaph](https://www.instagram.com/leocasanovaph/).
