@@ -888,20 +888,35 @@
     }, { passive: true });
     actualizar();
 
-    // Video de portada: uno para compu y otro para celular (en cámara lenta)
+    // Video de portada: uno para compu y otro para celular (en cámara lenta).
+    // Se carga siempre, aunque el sistema tenga "reducir movimiento" activado.
     const video = document.getElementById('hero-video');
     const esCelu = window.matchMedia('(max-width: 720px)');
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute('autoplay', '');
+    function reproducir() {
+        const intento = video.play();
+        if (intento) intento.catch(() => {
+            // Si el navegador bloquea la reproducción automática, arranca con la primera interacción
+            const arrancar = () => { video.play().catch(() => {}); };
+            ['click', 'touchstart', 'scroll', 'keydown'].forEach(ev =>
+                window.addEventListener(ev, arrancar, { once: true, passive: true }));
+        });
+    }
     function cargarVideo() {
         const tipo = esCelu.matches ? 'celu' : 'compu';
         if (video.dataset.actual === tipo) return;
         video.dataset.actual = tipo;
         video.poster = video.dataset['poster' + (tipo === 'celu' ? 'Celu' : 'Compu')];
-        if (reducido) return;
         video.src = video.dataset[tipo];
-        video.play().catch(() => {});
+        video.load();
+        reproducir();
     }
     cargarVideo();
     esCelu.addEventListener('change', cargarVideo);
+    // Algunos navegadores pausan el video al cambiar de pestaña: lo retomamos al volver
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && video.paused) reproducir(); });
 
     // Galería de drone: arrastrar con el mouse
     const galeria = document.getElementById('galeria-drone');
