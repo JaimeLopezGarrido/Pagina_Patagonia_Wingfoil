@@ -249,9 +249,6 @@
 
         /* ---------- Clases ---------- */
         .clases { padding: 130px 0 120px; }
-        .seccion-cabeza { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: end; margin-bottom: 70px; }
-        .seccion-cabeza .titulo { font-size: clamp(3rem, 7vw, 5.8rem); color: var(--petroleo); }
-        .seccion-cabeza p { font-size: 1.08rem; line-height: 1.65; margin: 0; color: #3b5259; }
         .incluye { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
         .incluye span { font-size: .82rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--crema-osc); color: var(--petroleo); }
 
@@ -260,7 +257,7 @@
         .tarjeta:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(0,68,84,.14); border-color: transparent; }
         .tarjeta-num { font-family: var(--font-titulo); font-style: italic; font-weight: 900; font-size: 4.6rem; line-height: .8; position: absolute; top: 18px; right: 22px; color: var(--crema-osc); transition: color .4s, transform .6s var(--ease); }
         .tarjeta:hover .tarjeta-num { transform: translateX(-6px) rotate(-4deg); }
-        .tarjeta h3 { font-family: var(--font-titulo); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.5rem; margin: 0 0 4px; color: var(--petroleo); position: relative; }
+        .tarjeta h3 { font-family: var(--font-titulo); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: var(--t-sub); margin: 0 0 4px; color: var(--petroleo); position: relative; }
         .tarjeta .horas { font-size: .85rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--petroleo-claro); }
         .tarjeta .precio { font-family: var(--font-titulo); font-style: italic; font-weight: 900; font-size: 2.5rem; margin: 26px 0 10px; color: var(--tinta); }
         .tarjeta p { color: #4d6066; line-height: 1.55; margin: 0 0 28px; flex: 1; }
@@ -274,10 +271,10 @@
 
         .clases-extra { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; margin-top: 22px; }
         .personalizado { border-radius: 22px; background: var(--crema-osc); color: var(--petroleo); padding: 34px 32px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
-        .personalizado h3 { font-family: var(--font-titulo); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 1.9rem; margin: 0 0 10px; }
+        .personalizado h3 { font-family: var(--font-titulo); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: var(--t-sub); margin: 0 0 10px; }
         .personalizado p { margin: 0 0 24px; line-height: 1.6; color: #3b5259; max-width: 440px; }
         .alquiler { background: var(--tinta); color: var(--crema); border-radius: 22px; padding: 34px 32px; }
-        .alquiler h3 { font-family: var(--font-titulo); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 1.9rem; margin: 0 0 18px; }
+        .alquiler h3 { font-family: var(--font-titulo); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: var(--t-sub); margin: 0 0 18px; }
         .alquiler-fila { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(245,236,220,.12); }
         .alquiler-fila:last-of-type { border-bottom: 0; }
         .alquiler-fila strong { font-family: var(--font-titulo); font-style: italic; font-weight: 800; font-size: 1.45rem; color: var(--lima); }
@@ -287,13 +284,12 @@
         .parallax { position: relative; height: 85vh; min-height: 420px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--crema); }
         .parallax img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; will-change: transform; }
         .parallax::after { content: ''; position: absolute; inset: 0; background: rgba(0,40,50,.35); }
-        .parallax .titulo { position: relative; z-index: 2; font-size: clamp(3.2rem, 11vw, 10rem); text-align: center; text-shadow: 0 6px 40px rgba(0,0,0,.35); }
+        .parallax .titulo { position: relative; z-index: 2; text-align: center; text-shadow: 0 6px 40px rgba(0,0,0,.35); }
         .parallax .credito { position: absolute; right: 20px; bottom: 16px; z-index: 2; font-size: .72rem; opacity: .7; }
 
         /* ---------- Petunia ---------- */
         .petunia { background: var(--petroleo); color: var(--crema); padding: 130px 0 0; position: relative; overflow: hidden; }
         .petunia-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 70px; align-items: center; }
-        .petunia .titulo { font-size: clamp(3rem, 7vw, 5.8rem); margin-bottom: 28px; }
         .petunia .titulo em { color: var(--lima); font-style: italic; }
         .petunia p { font-size: 1.08rem; line-height: 1.7; opacity: .88; margin: 0 0 30px; }
         .datos { list-style: none; padding: 0; margin: 0 0 38px; display: grid; gap: 14px; }
@@ -318,7 +314,6 @@
 
         /* ---------- Equipos ---------- */
         .equipos { padding: 130px 0; }
-        .equipos .seccion-cabeza .marca { font-family: var(--font-titulo); font-style: italic; font-weight: 900; font-size: 1.6rem; color: var(--petroleo); text-transform: uppercase; margin-bottom: 6px; }
         .modelos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
         .modelo { background: #fffaf1; border: 1px solid var(--crema-osc); border-radius: 20px; overflow: hidden; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
         .modelo:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(0,68,84,.12); }
@@ -336,7 +331,7 @@
         .carrusel-puntos span.activo { width: 22px; background: var(--petroleo); }
         .modelo-info { padding: 22px 24px 26px; border-top: 1px solid var(--crema-osc); }
         .modelo-cat { font-family: var(--font-titulo); font-weight: 600; font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--petroleo-claro); }
-        .modelo h3 { font-family: var(--font-titulo); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 1.45rem; color: var(--petroleo); margin: 6px 0 4px; }
+        .modelo h3 { font-family: var(--font-titulo); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: var(--t-sub); color: var(--petroleo); margin: 6px 0 4px; }
         .modelo-spec { color: #5a6c71; font-size: .95rem; }
 
         /* ---------- Nosotros ---------- */
@@ -347,9 +342,8 @@
         .foto-gero .marco img { width: 100%; height: 100%; object-fit: cover; }
         .foto-gero .sticker { position: absolute; width: 170px; height: auto; right: -40px; bottom: -30px; transform: rotate(-10deg); filter: drop-shadow(0 10px 20px rgba(0,0,0,.35)); animation: flotar 6s ease-in-out infinite; }
         @keyframes flotar { 50% { transform: rotate(-6deg) translateY(-12px); } }
-        .nosotros .titulo { font-size: clamp(3rem, 6.5vw, 5.2rem); margin-bottom: 30px; }
         .cita { font-size: 1.12rem; line-height: 1.8; opacity: .88; margin: 0 0 18px; }
-        .firma { font-family: var(--font-titulo); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.2rem; color: var(--lima); margin-top: 28px; }
+        .firma { font-family: var(--font-titulo); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: var(--t-sub); color: var(--lima); margin-top: 28px; }
         .firma small { display: block; font-family: var(--font-texto); font-style: normal; font-weight: 400; text-transform: none; color: var(--crema); opacity: .6; font-size: .9rem; margin-top: 4px; }
 
         .mosaico { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 260px; gap: 16px; margin-top: 110px; }
@@ -363,8 +357,6 @@
 
         /* ---------- Instagram ---------- */
         .instagram { padding: 90px 0; }
-        .ig-cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
-        .ig-cabeza .titulo { font-size: clamp(2.6rem, 6vw, 5rem); color: var(--petroleo); }
         .ig-usuario { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-titulo); font-style: italic; font-weight: 800; font-size: 1.3rem; color: var(--petroleo-claro); text-decoration: none; margin-top: 14px; }
         .ig-usuario svg { width: 26px; height: 26px; }
         .btn-ig { background: linear-gradient(45deg, #f9a03f, #e1306c 45%, #833ab4); color: #fff; }
@@ -378,7 +370,7 @@
         .cierre > img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; will-change: transform; }
         .cierre::before { content: ''; position: absolute; inset: 0; background: rgba(0,40,50,.6); z-index: 1; }
         .cierre > *:not(img) { position: relative; z-index: 2; }
-        .cierre .titulo { font-size: clamp(3rem, 9vw, 7.5rem); margin-bottom: 24px; }
+        
         .cierre p { font-size: 1.15rem; margin: 0 auto 38px; max-width: 520px; line-height: 1.6; opacity: .92; }
 
         footer { background: var(--tinta); color: var(--crema); padding: 50px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; font-size: .85rem; }
@@ -426,15 +418,8 @@
             .hero-ctas .btn svg { width: 16px; height: 16px; }
             .scroll-hint { display: none; }
             .contenedor { padding: 0 18px; }
-            .clases, .equipos, .nosotros { padding: 90px 0; }
-            .petunia { padding-top: 90px; }
             /* Equipos compactos en celular: tarjetas de a 2 */
-            .equipos { padding: 70px 0 60px; }
-            .equipos .seccion-cabeza { gap: 10px; margin-bottom: 26px; }
-            .equipos .seccion-cabeza .titulo { font-size: 2.7rem; }
-            .equipos .seccion-cabeza .marca { font-size: 1.2rem; }
-            .equipos .seccion-cabeza p { font-size: .92rem; line-height: 1.55; }
-            .modelos { grid-template-columns: 1fr 1fr; gap: 10px; }
+                .modelos { grid-template-columns: 1fr 1fr; gap: 10px; }
             .modelo { border-radius: 16px; }
             .carrusel { aspect-ratio: 1; }
             .carrusel-btn { display: none; }
@@ -443,20 +428,16 @@
             .carrusel-puntos span.activo { width: 14px; }
             .modelo-info { padding: 10px 12px 12px; }
             .modelo-cat { font-size: .6rem; letter-spacing: 2px; }
-            .modelo h3 { font-size: .95rem; line-height: 1.1; margin: 4px 0 3px; }
+            .modelo h3 { font-size: var(--t-sub); line-height: 1.1; margin: 4px 0 3px; }
             .modelo-spec { font-size: .78rem; }
             /* Clases compactas en celular: tarjetas de a 2, sin descripción */
-            .clases { padding: 70px 0 60px; }
-            .clases .seccion-cabeza { gap: 14px; margin-bottom: 26px; }
-            .clases .seccion-cabeza .titulo { font-size: 2.7rem; }
-            .clases .seccion-cabeza p { font-size: .92rem; line-height: 1.55; }
             .incluye { gap: 6px; margin-top: 14px; }
             .incluye span { font-size: .72rem; padding: 6px 10px; }
             .tarifas { grid-template-columns: 1fr 1fr; gap: 10px; }
             .tarjeta.destacada { grid-column: 1 / -1; }
             .tarjeta { padding: 16px 14px 14px; border-radius: 16px; }
             .tarjeta-num, .solo-compu { display: none; }
-            .tarjeta h3 { font-size: 1.05rem; line-height: 1.1; }
+            .tarjeta h3 { font-size: var(--t-sub); line-height: 1.1; }
             .tarjeta .btn { margin-top: auto; }
             .tarjeta .horas { font-size: .66rem; letter-spacing: 1px; }
             .tarjeta .precio { font-size: 1.35rem; margin: 10px 0 12px; }
@@ -466,21 +447,17 @@
             .personalizado { padding: 20px 18px; border-radius: 16px; }
             .personalizado p { margin-bottom: 16px; }
             .personalizado .btn { padding: 11px 18px; font-size: .78rem; }
-            .personalizado h3, .alquiler h3 { font-size: 1.3rem; }
+            .personalizado h3, .alquiler h3 { font-size: var(--t-sub); }
             .personalizado p { font-size: .88rem; }
             .alquiler { padding: 20px 18px; border-radius: 16px; }
             .alquiler h3 { margin-bottom: 6px; }
             .alquiler-fila { padding: 10px 0; font-size: .92rem; }
             .alquiler-fila strong { font-size: 1.1rem; }
             .alquiler small { margin-top: 8px; font-size: .78rem; }
-            .seccion-cabeza { margin-bottom: 44px; }
-            .parallax { height: 60vh; }
-            .galeria-drone { padding: 60px 18px 90px; }
             .galeria-drone figure { flex-basis: 85vw; }
             .foto-gero .sticker { width: 120px; right: -10px; }
             .mosaico { grid-auto-rows: 160px; gap: 10px; margin-top: 80px; }
             .cierre { padding: 110px 20px; }
-            .instagram { padding: 64px 0; }
                 .wsp { right: 16px; bottom: 16px; width: 56px; height: 56px; transition: transform .4s var(--ease), opacity .4s; }
             .wsp:not(.mostrar) { opacity: 0; transform: scale(.6); pointer-events: none; }
             footer { flex-direction: column; text-align: center; }
@@ -493,12 +470,99 @@
             .reveal-img img { transform: none; }
             .cinta-track { transform: none; }
         }
+
+        /* ==========================================================
+           Sistema único de tamaños y espacios (toda la página igual)
+           ========================================================== */
+        :root {
+            --t-titulo: clamp(2.6rem, 5.4vw, 4.6rem);   /* todos los títulos */
+            --t-sub: 1.4rem;                            /* todos los subtítulos de tarjetas */
+            --t-bajada: 1.05rem;                        /* texto bajo los títulos */
+            --esp-seccion: 110px;                       /* arriba y abajo de cada sección */
+            --esp-cabeza: 56px;                         /* del encabezado al contenido */
+            --esp-titulo: 22px;                         /* entre número, título y texto */
+            --esp-portada: 28px;                        /* entre logo, texto y botones de la portada */
+        }
+        .clases, .equipos, .nosotros, .instagram { padding: var(--esp-seccion) 0; }
+        .petunia { padding: var(--esp-seccion) 0 0; }
+        .cierre { padding: var(--esp-seccion) 24px; }
+
+        .titulo, .parallax .titulo, .cierre .titulo { font-size: var(--t-titulo); line-height: .95; margin: 0; }
+        .kicker { margin: 0; }
+        /* Encabezado de sección. Compu: número y título a la izquierda, texto a la derecha */
+        .seccion-cabeza { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: end; text-align: left; margin: 0 0 var(--esp-cabeza); }
+        .cabeza-titulo, .cabeza-texto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-titulo); }
+        .seccion-cabeza p, .seccion-cabeza ul { margin: 0; }
+        .seccion-cabeza .kicker { font-size: .8rem; line-height: 1.4; }
+        .seccion-cabeza .titulo { color: var(--petroleo); }
+        .petunia .seccion-cabeza .titulo, .nosotros .seccion-cabeza .titulo { color: var(--crema); }
+        .seccion-cabeza .bajada { font-size: var(--t-bajada); line-height: 1.65; margin: 0; color: #3b5259; opacity: 1; }
+        .petunia .seccion-cabeza .bajada { color: var(--crema); opacity: .88; }
+        .seccion-cabeza .incluye { margin: 0; }
+        .ig-cabeza { margin-bottom: 0; }
+        .instagram { padding: calc(var(--esp-seccion) * .6) 0; }
+        .ig-cabeza .cabeza-texto { align-items: flex-end; }
+        .ig-usuario { margin: 0; }
+
+        /* Dónde estamos: datos y botón centrados, mapa centrado debajo */
+        .datos { display: grid; gap: 12px; margin: 0; }
+        .mapa { transform: none; }
+        .mapa:hover { transform: scale(1.01); }
+        .mapa iframe { aspect-ratio: 21 / 9; }
+
+        /* Separadores con foto: blanco y negro, sin texto y más bajos */
+        .parallax { height: 42vh; min-height: 260px; }
+        .parallax img { object-position: 50% 50%; }   /* el rider está en el centro exacto de cada foto */
+        .parallax::after { background: rgba(0,30,38,.25); }
+        .galeria-drone { padding: var(--esp-cabeza) 24px 20px; }
+        .galeria-ayuda { margin: 0; padding-bottom: var(--esp-seccion); }
+
+        /* Cierre: mismos espacios que el resto */
+        .cierre > .kicker, .cierre > .titulo, .cierre > p { margin: 0 auto var(--esp-titulo); }
+
+        /* Portada: mismo espacio entre logo, texto y botones */
+        .hero-logo { margin: 0 0 var(--esp-portada); }
+        .hero-bajada { margin: 0 0 var(--esp-portada); }
+
+        /* Barra: logo real en compu, isologo PW en celular */
+        .nav-logo { display: flex; align-items: center; }
+        .nav-logo-letras { height: 30px; width: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.3)); }
+        .nav-logo-iso { display: none; height: 40px; width: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.35)); }
+
+        @media (max-width: 720px) {
+            :root {
+                --t-titulo: 2.5rem;
+                --t-sub: 1.05rem;
+                --t-bajada: .92rem;
+                --esp-seccion: 72px;
+                --esp-cabeza: 32px;
+                --esp-titulo: 14px;
+                --esp-portada: 18px;
+            }
+            /* Celular: encabezados centrados */
+            .seccion-cabeza { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--esp-titulo); max-width: 760px; margin: 0 auto var(--esp-cabeza); }
+            .cabeza-titulo, .cabeza-texto, .ig-cabeza .cabeza-texto { align-items: center; }
+            .seccion-cabeza .incluye { justify-content: center; }
+            .datos { justify-items: center; gap: 8px; font-size: .9rem; }
+            .mapa iframe { aspect-ratio: 4 / 3; }
+            .parallax { height: 30vh; min-height: 200px; }
+            .datos li::before { width: 18px; }
+            .nav-logo-letras { display: none; }
+            .nav-logo-iso { display: block; }
+            /* Portada celu: logo, texto y botones apilados con el mismo espacio */
+            .hero-contenido { justify-content: flex-end; gap: var(--esp-portada); padding-top: 0; }
+            .hero-logo, .hero-bajada { margin: 0; }
+            .hero-bajada { padding: 0; }
+        }
     </style>
 </head>
 <body>
 
 <nav id="nav">
-    <a href="#inicio" class="nav-logo">Patagonia Wingfoil</a>
+    <a href="#inicio" class="nav-logo" aria-label="Patagonia Wingfoil, volver al inicio">
+        <img src="img/logo-crema.webp" class="nav-logo-letras" alt="" width="865" height="237">
+        <img src="img/sticker-pw.webp" class="nav-logo-iso" alt="" width="600" height="418">
+    </a>
     <div class="nav-links" id="nav-links">
         <a href="#clases">Clases</a>
         <a href="#petunia">Dónde estamos</a>
@@ -544,19 +608,19 @@
     <!-- ================= CLASES ================= -->
     <section class="clases" id="clases">
         <div class="contenedor">
-            <div class="seccion-cabeza">
-                <div class="reveal">
-                    <p class="kicker">01 · Clases</p>
-                    <h2 class="titulo">Aprendé<br>a volar</h2>
-                </div>
-                <div class="reveal" style="--d:.15s">
-                    <p><strong>Todas nuestras clases son embarcadas:</strong> te acompañamos desde la lancha durante toda la sesión, siempre cerca tuyo. Clases personalizadas en Complejo Petunia, adaptadas a tu nivel y a las condiciones del día.</p>
-                    <div class="incluye">
-                        <span>✓ Traje de neoprene</span>
-                        <span>✓ Equipo completo</span>
-                        <span>✓ Clase embarcada</span>
+            <div class="seccion-cabeza reveal">
+                    <div class="cabeza-titulo">
+                        <p class="kicker">01 · Clases</p>
+                        <h2 class="titulo">Aprendé<br>a volar</h2>
                     </div>
-                </div>
+                    <div class="cabeza-texto">
+                        <p class="bajada"><strong>Todas nuestras clases son embarcadas:</strong> te acompañamos desde la lancha durante toda la sesión, siempre cerca tuyo. Clases personalizadas en Complejo Petunia, adaptadas a tu nivel y a las condiciones del día.</p>
+                        <div class="incluye">
+                            <span>✓ Traje de neoprene</span>
+                            <span>✓ Equipo completo</span>
+                            <span>✓ Clase embarcada</span>
+                        </div>
+                    </div>
             </div>
 
             <div class="tarifas">
@@ -604,29 +668,31 @@
     </section>
 
     <div class="parallax" aria-hidden="true">
-        <img src="img/salto-bn-1.webp" alt="" loading="lazy" decoding="async" data-parallax>
-        <h2 class="titulo">Ride<br>the wind</h2>
-        <span class="credito">Foto: @leocasanovaph</span>
+        <img src="img/divisor-1.webp" alt="" loading="lazy" decoding="async" data-parallax>
     </div>
 
     <!-- ================= DÓNDE ESTAMOS ================= -->
     <section class="petunia" id="petunia">
-        <div class="contenedor petunia-grid">
-            <div>
-                <p class="kicker reveal">02 · Dónde estamos</p>
-                <h2 class="titulo reveal" style="--d:.1s">Complejo<br><em>Petunia</em></h2>
-                <p class="reveal" style="--d:.2s">Todas nuestras clases son en el Complejo Petunia, sobre la costa del Lago Nahuel Huapi, en San Carlos de Bariloche. Una bahía con agua amplia, rodeada de bosque y con la cordillera de fondo.</p>
-                <ul class="datos reveal" style="--d:.3s">
-                    <li>Lago Nahuel Huapi</li>
-                    <li>Av. Ezequiel Bustillo 13.500 (km 13,5)</li>
-                    <li>Clases embarcadas, con lancha en el agua</li>
-                </ul>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Complejo+Petunia,+San+Carlos+de+Bariloche,+R%C3%ADo+Negro" class="btn btn-crema reveal" style="--d:.4s" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    Cómo llegar
-                </a>
+        <div class="contenedor">
+            <div class="seccion-cabeza reveal">
+                <div class="cabeza-titulo">
+                    <p class="kicker">02 · Dónde estamos</p>
+                    <h2 class="titulo">Complejo<br><em>Petunia</em></h2>
+                </div>
+                <div class="cabeza-texto">
+                    <p class="bajada">Todas nuestras clases son en el Complejo Petunia, sobre la costa del Lago Nahuel Huapi, en San Carlos de Bariloche. Una bahía con agua amplia, rodeada de bosque y con la cordillera de fondo.</p>
+                    <ul class="datos">
+                        <li>Lago Nahuel Huapi</li>
+                        <li>Av. Ezequiel Bustillo 13.500 (km 13,5)</li>
+                        <li>Clases embarcadas, con lancha en el agua</li>
+                    </ul>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Complejo+Petunia,+San+Carlos+de+Bariloche,+R%C3%ADo+Negro" class="btn btn-crema" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                        Cómo llegar
+                    </a>
+                </div>
             </div>
-            <a class="mapa reveal" style="--d:.2s" href="https://www.google.com/maps/search/?api=1&amp;query=Complejo+Petunia,+San+Carlos+de+Bariloche,+R%C3%ADo+Negro" target="_blank" rel="noopener" aria-label="Abrir Complejo Petunia en Google Maps">
+            <a class="mapa reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Complejo+Petunia,+San+Carlos+de+Bariloche,+R%C3%ADo+Negro" target="_blank" rel="noopener" aria-label="Abrir Complejo Petunia en Google Maps">
                 <iframe src="https://maps.google.com/maps?q=Complejo+Petunia,+San+Carlos+de+Bariloche,+R%C3%ADo+Negro&amp;z=14&amp;output=embed" title="Mapa de Google con la ubicación del Complejo Petunia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
                 <span class="mapa-cta">Abrir en Google Maps ↗</span>
             </a>
@@ -641,18 +707,21 @@
         <p class="galeria-ayuda">← Deslizá para ver más →</p>
     </section>
 
+    <div class="parallax" aria-hidden="true">
+        <img src="img/divisor-2.webp" alt="" loading="lazy" decoding="async" data-parallax>
+    </div>
+
     <!-- ================= EQUIPOS ================= -->
     <section class="equipos" id="equipos">
         <div class="contenedor">
-            <div class="seccion-cabeza">
-                <div class="reveal">
-                    <p class="kicker">03 · Equipos</p>
-                    <h2 class="titulo">Equipos<br>de primera</h2>
-                </div>
-                <div class="reveal" style="--d:.15s">
-                    <div class="marca">KT Surfing</div>
-                    <p>Trabajamos con equipos KT, marca líder a nivel mundial. Tablas, wings y foils para cada etapa: desde el primer vuelo hasta tu nivel más alto.</p>
-                </div>
+            <div class="seccion-cabeza reveal">
+                    <div class="cabeza-titulo">
+                        <p class="kicker">03 · Equipos</p>
+                        <h2 class="titulo">Equipos<br>de primera</h2>
+                    </div>
+                    <div class="cabeza-texto">
+                        <p class="bajada">Trabajamos con equipos <strong>KT Surfing</strong>, marca líder a nivel mundial. Tablas, wings y foils para cada etapa: desde el primer vuelo hasta tu nivel más alto.</p>
+                    </div>
             </div>
 
             <div class="modelos">
@@ -763,14 +832,18 @@
     </section>
 
     <div class="parallax" aria-hidden="true">
-        <img src="img/salto-lima.webp" alt="" loading="lazy" decoding="async" data-parallax>
-        <h2 class="titulo">Volá<br>más alto</h2>
-        <span class="credito">Foto: @leocasanovaph</span>
+        <img src="img/divisor-3.webp" alt="" loading="lazy" decoding="async" data-parallax>
     </div>
 
     <!-- ================= QUIÉNES SOMOS ================= -->
     <section class="nosotros" id="nosotros">
         <div class="contenedor">
+            <div class="seccion-cabeza reveal">
+                <div class="cabeza-titulo">
+                    <p class="kicker">04 · Quiénes somos</p>
+                    <h2 class="titulo">Nacido en<br>la Patagonia</h2>
+                </div>
+            </div>
             <div class="nosotros-grid">
                 <div class="foto-gero">
                     <div class="marco reveal-img">
@@ -779,8 +852,6 @@
                     <img src="img/sticker-pw.webp" class="sticker" alt="" loading="lazy" width="600" height="418">
                 </div>
                 <div>
-                    <p class="kicker reveal">04 · Quiénes somos</p>
-                    <h2 class="titulo reveal" style="--d:.1s">Nacido en<br>la Patagonia</h2>
                     <p class="cita reveal" style="--d:.2s">Soy <strong>Gerónimo Rendón</strong>. Nací y crecí en la Patagonia, rodeado de montañas, viento y frío, así que el contacto con la naturaleza y el deporte siempre fue parte de mi vida. Esquío desde chico y crecí pasando más tiempo afuera que adentro, aprendiendo a moverme en la montaña y a disfrutarla.</p>
                     <p class="cita reveal" style="--d:.3s">Con el tiempo encontré en los deportes de viento algo que me atrapó por completo, y así llegué al wingfoil. Hoy me dedico a compartir lo que más me gusta hacer, acompañando a otros a aprender, progresar y disfrutar este deporte de una manera simple, segura y con buena onda.</p>
                     <div class="firma reveal" style="--d:.4s">Gerónimo Rendón<small>Fundador e instructor</small></div>
@@ -802,13 +873,14 @@
     <!-- ================= INSTAGRAM ================= -->
     <section class="instagram" id="instagram">
         <div class="contenedor">
-            <div class="ig-cabeza">
-                <div class="reveal">
-                    <p class="kicker">05 · Instagram</p>
+            <div class="seccion-cabeza reveal ig-cabeza">
+                <div class="cabeza-titulo">
                     <h2 class="titulo">Seguinos<br>en el agua</h2>
-                    <a href="https://www.instagram.com/patagonia_wingfoil/" class="ig-usuario" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg>@patagonia_wingfoil</a>
                 </div>
-                <a href="https://www.instagram.com/patagonia_wingfoil/" class="btn btn-ig reveal" style="--d:.15s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg>Seguinos en Instagram</a>
+                <div class="cabeza-texto">
+                    <a href="https://www.instagram.com/patagonia_wingfoil/" class="ig-usuario" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg>@patagonia_wingfoil</a>
+                    <a href="https://www.instagram.com/patagonia_wingfoil/" class="btn btn-ig" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg>Seguinos en Instagram</a>
+                </div>
             </div>
         </div>
     </section>
