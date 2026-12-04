@@ -346,14 +346,6 @@
         .firma { font-family: var(--font-titulo); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: var(--t-sub); color: var(--lima); margin-top: 28px; }
         .firma small { display: block; font-family: var(--font-texto); font-style: normal; font-weight: 400; text-transform: none; color: var(--crema); opacity: .6; font-size: .9rem; margin-top: 4px; }
 
-        .mosaico { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 260px; gap: 16px; margin-top: 110px; }
-        .mosaico figure { margin: 0; border-radius: 16px; overflow: hidden; }
-        .mosaico img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-        .mosaico figure:hover img { transform: scale(1.06); }
-        .mosaico .ancha { grid-column: span 2; }
-        .mosaico .alta { grid-row: span 2; }
-        .credito-fotos { text-align: right; font-size: .8rem; opacity: .55; margin-top: 14px; }
-        .credito-fotos a { text-decoration: none; }
 
         /* ---------- Instagram ---------- */
         .instagram { padding: 90px 0; }
@@ -389,8 +381,7 @@
         @media (max-width: 960px) {
             .seccion-cabeza, .petunia-grid, .nosotros-grid, .clases-extra { grid-template-columns: 1fr; gap: 36px; }
             .modelos { grid-template-columns: 1fr 1fr; }
-            .mosaico { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
-                .foto-gero { max-width: 420px; margin: 0 auto; }
+                    .foto-gero { max-width: 420px; margin: 0 auto; }
         }
         @media (max-width: 720px) {
             nav, nav.solida { padding: 14px 18px; }
@@ -456,8 +447,7 @@
             .alquiler small { margin-top: 8px; font-size: .78rem; }
             .galeria-drone figure { flex-basis: 85vw; }
             .foto-gero .sticker { width: 120px; right: -10px; }
-            .mosaico { grid-auto-rows: 160px; gap: 10px; margin-top: 80px; }
-            .cierre { padding: 110px 20px; }
+                .cierre { padding: 110px 20px; }
                 .wsp { right: 16px; bottom: 16px; width: 56px; height: 56px; transition: transform .4s var(--ease), opacity .4s; }
             .wsp:not(.mostrar) { opacity: 0; transform: scale(.6); pointer-events: none; }
             footer { flex-direction: column; text-align: center; }
@@ -470,6 +460,13 @@
             .reveal-img img { transform: none; }
             .cinta-track { transform: none; }
         }
+
+        /* Intro: pantalla negra con el logo que se desvanece (solo al cargar o recargar) */
+        #intro { position: fixed; inset: 0; z-index: 1000; background: #000; display: grid; place-items: center; transition: opacity .8s ease, visibility .8s; }
+        #intro img { width: min(440px, 72vw); height: auto; opacity: 0; animation: introLogo .5s ease forwards; }
+        #intro.fuera { opacity: 0; visibility: hidden; }
+        @keyframes introLogo { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+        .con-intro .entrada.d1 { animation-delay: 1.2s; } .con-intro .entrada.d2 { animation-delay: 1.4s; } .con-intro .entrada.d3 { animation-delay: 1.6s; }
 
         /* ==========================================================
            Sistema único de tamaños y espacios (toda la página igual)
@@ -526,8 +523,7 @@
 
         /* Barra: logo real en compu, isologo PW en celular */
         .nav-logo { display: flex; align-items: center; }
-        .nav-logo-letras { height: 30px; width: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.3)); }
-        .nav-logo-iso { display: none; height: 40px; width: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.35)); }
+        .nav-logo-iso { display: block; height: 30px; width: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.3)); }
 
         @media (max-width: 720px) {
             :root {
@@ -547,8 +543,7 @@
             .mapa iframe { aspect-ratio: 4 / 3; }
             .parallax { height: 30vh; min-height: 200px; }
             .datos li::before { width: 18px; }
-            .nav-logo-letras { display: none; }
-            .nav-logo-iso { display: block; }
+            .nav-logo-iso { height: 26px; }
             /* Portada celu: logo, texto y botones apilados con el mismo espacio */
             .hero-contenido { justify-content: flex-end; gap: var(--esp-portada); padding-top: 0; }
             .hero-logo, .hero-bajada { margin: 0; }
@@ -557,11 +552,29 @@
     </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><img src="img/logo-crema.webp" alt="" width="865" height="237"></div>
+<script>
+    // La intro aparece solo en una carga completa: la primera vez de la visita o al recargar.
+    // No aparece al volver con el botón "atrás" ni en otra carga dentro de la misma visita.
+    (function () {
+        const intro = document.getElementById('intro');
+        let tipo = 'navigate';
+        try { tipo = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+        let yaVista = false;
+        try { yaVista = sessionStorage.getItem('pw-intro') === '1'; sessionStorage.setItem('pw-intro', '1'); } catch (e) {}
+        const mostrar = tipo === 'reload' || (tipo === 'navigate' && !yaVista);
+        if (!mostrar) { intro.remove(); return; }
+        document.documentElement.classList.add('con-intro');
+        setTimeout(() => {
+            intro.classList.add('fuera');
+            setTimeout(() => intro.remove(), 900);
+        }, 1000);
+    })();
+</script>
 
 <nav id="nav">
     <a href="#inicio" class="nav-logo" aria-label="Patagonia Wingfoil, volver al inicio">
-        <img src="img/logo-crema.webp" class="nav-logo-letras" alt="" width="865" height="237">
-        <img src="img/sticker-pw.webp" class="nav-logo-iso" alt="" width="600" height="418">
+        <img src="img/iso-blanco.svg" class="nav-logo-iso" alt="" width="692" height="313">
     </a>
     <div class="nav-links" id="nav-links">
         <a href="#clases">Clases</a>
@@ -857,16 +870,6 @@
                     <div class="firma reveal" style="--d:.4s">Gerónimo Rendón<small>Fundador e instructor</small></div>
                 </div>
             </div>
-
-            <div class="mosaico">
-                <figure class="ancha alta reveal-img"><img src="img/salto-color.webp" alt="Salto de wingfoil con wing lima frente a la montaña" loading="lazy" decoding="async"></figure>
-                <figure class="reveal-img" style="--d:.1s"><img src="img/navegando-1.webp" alt="Navegando en wingfoil" loading="lazy" decoding="async" style="object-position:50% 75%"></figure>
-                <figure class="alta reveal-img" style="--d:.2s"><img src="img/gero-foil.webp" alt="Gerónimo armando un foil KT a orillas del lago" loading="lazy" decoding="async"></figure>
-                <figure class="reveal-img" style="--d:.15s"><img src="img/navegando-2.webp" alt="Wingfoil volando sobre el agua" loading="lazy" decoding="async" style="object-position:50% 75%"></figure>
-                <figure class="ancha reveal-img"><img src="img/salto-bn-2.webp" alt="Salto de wingfoil en blanco y negro" loading="lazy" decoding="async"></figure>
-                <figure class="ancha reveal-img" style="--d:.1s"><img src="img/playa-kt.webp" alt="Equipos KT listos en la playa" loading="lazy" decoding="async"></figure>
-            </div>
-            <p class="credito-fotos">Fotos de acción: <a href="https://www.instagram.com/leocasanovaph/" target="_blank" rel="noopener">@leocasanovaph</a></p>
         </div>
     </section>
 
@@ -902,7 +905,7 @@
     <img src="img/logo-crema.webp" alt="Patagonia Wingfoil" loading="lazy" width="865" height="237">
     <p>Complejo Petunia · San Carlos de Bariloche · <a href="https://wa.me/5492944204675" target="_blank" rel="noopener">+54 9 2944 20-4675</a></p>
     <p><a href="https://www.instagram.com/patagonia_wingfoil/" target="_blank" rel="noopener">Instagram @patagonia_wingfoil</a></p>
-    <p>© 2026 Patagonia Wingfoil · Sitio por Jaime López Garrido</p>
+    <p>© 2026 Patagonia Wingfoil · Sitio por Jaime López Garrido · Fotos de acción: <a href="https://www.instagram.com/leocasanovaph/" target="_blank" rel="noopener">@leocasanovaph</a></p>
 </footer>
 
 <a href="https://wa.me/5492944204675?text=Hola!%20Quiero%20consultar%20por%20las%20clases%20de%20wingfoil" class="wsp" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
